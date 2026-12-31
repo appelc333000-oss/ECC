@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2b">
+    <meta name="description" content="FamilyCare Fernhilfe – ein transparenter, lokaler Zustimmungs-Demoablauf.">
+    <title>FamilyCare · Fernhilfe-Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="FamilyCare Startseite">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>Family<span class="brand-light">Care</span></span>
+        </a>
+        <span class="demo-label"><span aria-hidden="true"></span> Sichere Demo</span>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span aria-hidden="true">✦</span> ZUSAMMEN HELFEN</div>
+        <h1>Fernhilfe, <span>die Vertrauen verdient.</span></h1>
+        <p>Eine Anfrage ist niemals Zugriff. Das Familiengerät entscheidet jedes Mal selbst.</p>
+      </section>
+
+      <section class="status-card" aria-labelledby="status-heading">
+        <div class="status-icon" aria-hidden="true">◎</div>
+        <div class="status-copy">
+          <div class="status-heading-row">
+            <h2 id="status-heading">Familiengerät · Sams Tablet</h2>
+            <span id="consent-badge" class="consent-badge">Zustimmung erforderlich</span>
+          </div>
+          <p id="session-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="columns">
+        <section class="panel request-panel" aria-labelledby="request-heading">
+          <div class="panel-kicker">01 · HILFE ANFRAGEN</div>
+          <h2 id="request-heading">Was möchtest du anbieten?</h2>
+          <p class="panel-intro">Nur die ausgewählten Demo-Funktionen werden angefragt.</p>
+
+          <form id="request-form">
+            <label class="field-label" for="requester">Dein Name</label>
+            <input id="requester" name="requester" value="Alex" maxlength="40" required>
+
+            <fieldset>
+              <legend class="field-label">Begrenzte Hilfefunktionen</legend>
+              <label class="option">
+                <input type="checkbox" name="capability" value="screen-share-preview" checked>
+                <span class="option-copy">
+                  <strong>Bildschirmfreigabe</strong>
+                  <small>Nur als Demo-Vorschau, keine echte Übertragung</small>
+                </span>
+                <span class="option-icon" aria-hidden="true">▣</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="capability" value="guidance">
+                <span class="option-copy">
+                  <strong>Schritt-für-Schritt-Hilfe</strong>
+                  <small>Hinweise anzeigen, keine Gerätesteuerung</small>
+                </span>
+                <span class="option-icon" aria-hidden="true">↗</span>
+              </label>
+            </fieldset>
+            <button class="button button-primary" type="submit">Anfrage senden <span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="privacy-note">
+            <span aria-hidden="true">⌑</span>
+            Ohne Bestätigung am Familiengerät startet keine Sitzung.
+          </div>
+        </section>
+
+        <section class="panel target-panel" aria-labelledby="target-heading">
+          <div class="panel-kicker">02 · AM FAMILIENGERÄT</div>
+          <h2 id="target-heading">Du hast die Kontrolle.</h2>
+          <p class="panel-intro">Prüfe jede Anfrage und entscheide, ob du sie erlaubst.</p>
+
+          <div class="device-card">
+            <div class="device-avatar" aria-hidden="true">S</div>
+            <div>
+              <strong>Sams Tablet</strong>
+              <small>Demo-Gerät · lokal simuliert</small>
+            </div>
+            <span class="device-dot" aria-label="Demo bereit"></span>
+          </div>
+
+          <div id="target-actions" class="request-actions" hidden>
+            <div class="incoming-request">
+              <span class="request-pulse" aria-hidden="true"></span>
+              <div>
+                <strong>Neue Anfrage</strong>
+                <p id="request-summary"></p>
+              </div>
+            </div>
+            <div class="button-row">
+              <button id="decline-request" class="button button-secondary" type="button">Ablehnen</button>
+              <button id="approve-request" class="button button-approve" type="button">Einmal erlauben</button>
+            </div>
+          </div>
+
+          <div id="active-panel" class="active-panel" hidden>
+            <div class="active-symbol" aria-hidden="true">✓</div>
+            <div>
+              <strong>Freigegebene Demo-Sitzung</strong>
+              <p>Du kannst die Sitzung jederzeit beenden.</p>
+            </div>
+            <button id="end-session" class="button button-secondary" type="button">Beenden</button>
+          </div>
+
+          <div class="safety-list">
+            <div><span aria-hidden="true">✓</span> Zustimmung pro Sitzung</div>
+            <div><span aria-hidden="true">✓</span> Jederzeit beenden</div>
+            <div><span aria-hidden="true">✓</span> Keine Kamera- oder Mikrofonfreigabe</div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>FamilyCare · Fernhilfe-Demo v0.6</span>
+        <span>Nur lokale Simulation · kein Netzwerkzugriff</span>
+      </footer>
+    </main>
+    <script src="src/session.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
